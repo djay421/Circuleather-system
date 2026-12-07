@@ -82,18 +82,15 @@ zonder dat de applicatie herbouwd hoeft te worden.
   - `init.sql` — volledige database: schema + voorbeeldgegevens
   - `migrations/` — wijzigingen voor databases die al bestaan
 - `src/` — de applicatie (platte PHP, geen framework)
-  - `index.php` voorraadoverzicht met tabs (Alles/Bigbags/Leersamples) en filters
-  - `galerij.php` verkoopgalerij van leersamples (foto's, verkoop + ongedaan maken)
-  - `scan.php` camera-scannen met QR/streepjescode
-  - `labels.php` + `qrcode.min.js` QR-labels genereren (alleen beheerder)
-  - `login.php`/`logout.php`/`auth.php` inloggen en rechten
-  - `totp.php` + `tweestap.php` + `2fa-setup.php` tweestapsverificatie (Google Authenticator)
-  - `profile.php` "Mijn account" (2FA zelf regelen) · `users.php`/`user_edit.php` accountbeheer (admin)
-  - `functies.php` gedeelde helpers (dynamische criteria) · `nav.php` navigatie
-  - `style.css` + `fonts/` merkstijl (Poppins, kleuren van circuleather.com) · `db.php` databaseverbinding
-  - `head.php` gedeelde `<head>` (PWA-manifest, iconen, stijl) · `manifest.webmanifest` + `icon-*.png` PWA-ondersteuning
+  - `index.php`, `add.php`, `edit.php`, `delete.php` voorraadpagina's en acties
+  - `galerij.php`, `scan.php`, `labels.php` verkoopgalerij, scanner en QR-labels
+  - `login.php`, `logout.php`, `profile.php`, `users.php`, `user_edit.php` accounts en toegang
+  - `core/` authenticatie en tweestapsverificatie
+  - `components/` gedeelde helpers, head en navigatie
+  - `config/` databaseverbinding en configuratievoorbeelden
+  - `assets/` statische bestanden, gegroepeerd in `css/`, `js/`, `fonts/` en `icons/`
+  - `manifest.webmanifest`, `sw.js`, `offline.html` PWA-bestanden (blijven in de webroot)
   - `uploads/` geüploade productfoto's (map wordt bijgehouden, staat in .gitignore)
-  - `live.js` live-updates + app-hulp (toasts, FAB, inklapbare filters)
 - `docker-compose.yml` + `Dockerfile` — lokale omgeving (Apache + PHP + MySQL + phpMyAdmin)
 - `docs/` — extra deployment- en beheerinformatie
 - `archive/` — oude backups en exports die niet in de actieve applicatie horen

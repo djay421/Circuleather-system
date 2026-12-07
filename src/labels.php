@@ -178,7 +178,7 @@ $geschiedenis = $pdo->query(
         </div>
     <?php endif; ?>
 
-    <script src="qrcode.min.js"></script>
+    <script src="assets/js/qrcode.min.js"></script>
     <script>
         (function () {
             var vakken = document.querySelectorAll('.qr-vak');

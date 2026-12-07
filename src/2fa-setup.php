@@ -150,7 +150,7 @@ $codes = $fase === 'codes' && empty($codes) ? ($_SESSION['2fa_codes'] ?? []) : $
     </div>
 
     <?php if ($fase === 'qr'): ?>
-    <script src="qrcode.min.js"></script>
+    <script src="assets/js/qrcode.min.js"></script>
     <script>
         (function () {
             var vak = document.querySelector('.qr-vak');

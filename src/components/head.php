@@ -10,11 +10,11 @@ $titel = $titel ?? 'Circuleather — Leeropslag';
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leeropslag">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <title><?= htmlspecialchars($titel) ?></title>
-<link rel="stylesheet" href="style.css?v=13">
-<script src="live.js?v=9"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=13">
+<script src="assets/js/live.js?v=9"></script>
 <script>
 /* PWA: service worker registreren — maakt de app installeerbaar en toont
    bij verbindingsverlies een offline-pagina. Registratie is eenmalig en
