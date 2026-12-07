@@ -62,18 +62,43 @@
 
     /* Gradients */
     --gradient-leer: linear-gradient(135deg, #e0604a, #b8432f);
+    --gradient-leer-ios: linear-gradient(135deg, #e0604a, #b8432f, #d8563f);
+
+    /* Liquid Glass/iOS Style Effects - Improved for Visibility */
+    --glass-bg: rgba(255, 255, 255, 0.6); /* Adjusted for better glass effect */
+    --glass-bg-light: rgba(255, 255, 255, 0.7); /* Lighter glass */
+    --glass-bg-dark: rgba(255, 255, 255, 0.5); /* Slightly darker for contrast */
+    --glass-bg-leer: rgba(216, 86, 63, 0.15); /* Subtle leer tint */
+    --glass-border: rgba(255, 255, 255, 0.4); /* Stronger border */
+    --glass-border-leer: rgba(216, 86, 63, 0.3); /* Leer-tinted border */
+    --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Softer shadow */
+    --glass-hover-bg: rgba(255, 255, 255, 0.85); /* On hover */
+    --glass-active-bg: rgba(255, 255, 255, 0.7); /* When pressed */
+    --glass-hover-leer: rgba(216, 86, 63, 0.2); /* Leer on hover */
+
+    /* iOS-inspired colors - More Vibrant */
+    --ios-bg: #f5f5f7;
+    --ios-gray: #8e8e93;
+    --ios-gray-light: #c7c7cc;
+    --ios-link: #007aff;
+    --ios-leer: #ff6b47; /* Vibrant coral for iOS feel */
+    --ios-leer-dark: #e65a3d;
 
     /* Shadows — zachte, gelaagde sluiers in plaats van zware randen */
     --schaduw: 0 1px 2px rgba(18, 22, 19, .06), 0 2px 8px rgba(18, 22, 19, .06);
     --schaduw-hoog: 0 2px 4px rgba(18, 22, 19, .05), 0 16px 40px -12px rgba(18, 22, 19, .18);
     --schaduw-kaart: 0 1px 2px rgba(18, 22, 19, .04), 0 4px 16px -6px rgba(18, 22, 19, .08);
     --schaduw-fab: 0 8px 24px -6px rgba(216, 86, 63, .5);
+    --schaduw-liquid: 0 12px 24px -4px rgba(18, 22, 19, .08), 0 0 0 1px rgba(18, 22, 19, .05);
+    --schaduw-ios: 0 2px 6px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.07); /* iOS-style shadow */
 
-    /* Radii */
-    --radius: 16px;
-    --radius-groot: 22px;
-    --radius-klein: 11px;
+    /* Radii - More iOS-like */
+    --radius: 14px; /* Slightly smaller for iOS feel */
+    --radius-groot: 20px;
+    --radius-klein: 10px;
     --radius-ronde: 999px;
+    --radius-pill: 50px;
+    --radius-ios: 16px; /* Standard iOS corner radius */
 
     /* Spacing */
     --spacing-xs: 4px;
@@ -185,21 +210,35 @@ a:hover { color: var(--leer); }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: var(--groen);
+    background: var(--ios-leer);
     margin-left: 6px;
     flex-shrink: 0;
-    box-shadow: 0 0 0 0 rgba(34, 117, 74, .3);
-    animation: livepuls 2s ease-in-out infinite;
+    box-shadow: 0 0 0 0 rgba(255, 107, 71, 0.3);
+    animation: livepuls 1.8s ease-in-out infinite, pulseIOS 2.5s ease-in-out infinite;
 }
 @keyframes livepuls {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(34, 117, 74, .3); }
-    50% { box-shadow: 0 0 0 7px rgba(34, 117, 74, .1); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 71, 0.3); }
+    50% { box-shadow: 0 0 0 6px rgba(255, 107,107, 71, 0.1); }
+}
+@keyframes pulseIOS {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 .live-stip.live-onderbroken {
-    background: var(--mild);
+    background: var(--ios-gray);
     animation: none;
     box-shadow: none;
 }
@@ -269,10 +308,13 @@ a:hover { color: var(--leer); }
     z-index: 60;
     margin: 0 -16px 8px;
     padding: 12px 16px 10px;
-    background: rgba(255, 255, 255, .9);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--lijn);
+    background: var(--glass-bg);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: var(--schaduw-ios);
+    border-radius: 0 0 var(--radius-ios) var(--radius-ios);
+    border-image: initial;
 }
 .sitekop-boven {
     display: flex;
@@ -364,21 +406,30 @@ a:hover { color: var(--leer); }
 .topnav a {
     position: relative;
     white-space: nowrap;
-    padding: 9px 16px;
+    padding: 10px 18px;
     font-size: 14px;
     font-weight: 500;
     color: var(--tekst);
     text-decoration: none;
-    border-radius: var(--radius-ronde);
-    transition: all .15s ease;
+    border-radius: var(--radius-ios);
+    transition: all .15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
 }
 .topnav a:hover {
-    color: var(--inkt);
-    background: var(--oppervlak-2);
+    color: var(--leer);
+    background: var(--glass-hover-bg);
+}
+
+.topnav a.actief {
+    color: #fff;
+    background: var(--leer);
 }
 .topnav a.actief {
     color: #fff;
-    background: var(--inkt);
+    background: var(--leer);
 }
 
 /* Mobiele onderste navigatiebalk (app-gevoel) */
@@ -389,11 +440,13 @@ a:hover { color: var(--leer); }
     bottom: 0;
     z-index: 90;
     display: flex;
-    background: rgba(255, 255, 255, .95);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-top: 1px solid var(--lijn);
+    background: var(--glass-bg);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border-top: 1px solid var(--glass-border);
     padding: 6px 8px env(safe-area-inset-bottom, 0px);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+    border-radius: var(--radius-ios) var(--radius-ios) 0 0;
 }
 @media (min-width: 900px) {
     .bodem-nav { display: none; }
@@ -410,15 +463,19 @@ a:hover { color: var(--leer); }
     letter-spacing: .01em;
     color: var(--mild);
     text-decoration: none;
-    border-radius: 14px;
+    border-radius: var(--radius-ios);
     position: relative;
-    transition: all .2s ease;
+    transition: all .15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
 }
 .bodem-nav a svg { width: 25px; height: 25px; }
 .bodem-nav a span { line-height: 1.1; }
 .bodem-nav a.actief {
-    color: var(--leer-donker);
-    background: var(--leer-zacht);
+    color: #fff;
+    background: var(--leer);
 }
 .bodem-nav a.actief::before {
     content: "";
@@ -452,25 +509,38 @@ button,
     gap: var(--spacing-sm);
     min-height: 48px;
     padding: 12px 20px;
-    background: var(--inkt);
+    background: var(--glass-bg-leer);
     color: #fff;
-    border: 2px solid transparent;
-    border-radius: var(--radius-klein);
+    border: 1px solid var(--glass-border-leer);
+    border-radius: var(--radius-ios);
     font-family: inherit;
     font-size: 15px;
     font-weight: 600;
     line-height: 1.3;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: var(--schaduw);
-    transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: var(--schaduw-ios);
+    transition: all .15s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* iOS-like spring */
+    position: relative;
+    overflow: hidden;
 }
 button:hover,
 .knoppen a:hover,
 .knoppen button:hover {
-    background: var(--leer-donker);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px -2px rgba(184, 67, 47, .35);
+    background: var(--glass-hover-leer);
+    transform: translateY(-2px);
+    box-shadow: var(--schaduw-ios);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+button:active,
+.knoppen a:active,
+.knoppen button:active {
+    background: var(--glass-active-bg);
+    transform: translateY(0);
 }
 button:active,
 .knoppen a:active,
@@ -487,18 +557,21 @@ button:focus-visible,
 button.secondary,
 .knoppen a.secondary,
 .knoppen button.secondary {
-    background: var(--oppervlak);
+    background: var(--glass-bg);
     color: var(--inkt);
-    border-color: var(--lijn-sterk);
+    border-color: var(--glass-border);
     box-shadow: none;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: var(--radius-ios);
 }
 button.secondary:hover,
 .knoppen a.secondary:hover,
 .knoppen button.secondary:hover {
-    background: var(--oppervlak);
-    border-color: var(--inkt);
+    background: var(--glass-bg-leer);
+    border-color: var(--glass-border-leer);
     color: var(--inkt);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 button[type="submit"] {
     margin-top: var(--spacing-lg);
@@ -541,25 +614,35 @@ form .knoppen button[type="submit"] {
     flex-direction: column;
     align-items: flex-end;
     gap: var(--spacing-md);
+    animation: floatIOS 4s ease-in-out infinite;
 }
 .fab-knop {
-    width: 64px;
-    height: 64px;
+    width: 56px;
+    height: 56px;
     min-height: 0;
     border-radius: 50%;
-    background: var(--leer);
+    background: var(--glass-bg-leer);
     color: #fff;
-    font-size: 34px;
+    font-size: 28px;
     font-weight: 400;
     line-height: 1;
     padding: 0;
-    border: none;
+    border: 1px solid var(--glass-border-leer);
     box-shadow: var(--schaduw-fab);
-    transition: background .2s ease, transform .2s ease;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: all .15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
 }
 .fab-knop:hover {
-    background: var(--leer-donker);
-    transform: scale(1.05);
+    background: var(--glass-hover-leer);
+    transform: scale(1.08);
+}
+
+.fab-knop:active {
+    background: var(--glass-active-bg);
+    transform: scale(0.95);
 }
 .fab-knop:active {
     transform: scale(0.96);
@@ -585,22 +668,26 @@ form .knoppen button[type="submit"] {
     }
 }
 .fab-items a {
-    background: var(--oppervlak);
+    background: var(--glass-bg);
     color: var(--inkt);
-    border: 1px solid var(--lijn);
-    border-radius: var(--radius-ronde);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-ios);
     padding: var(--spacing-sm) var(--spacing-lg);
     font-size: 14px;
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
-    box-shadow: var(--schaduw-hoog);
-    transition: color .15s ease, border-color .15s ease, background .15s ease;
+    box-shadow: var(--schaduw-ios);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: all .15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
 }
 .fab-items a:hover {
-    color: var(--leer-donker);
-    border-color: var(--leer);
-    background: var(--leer-zacht);
+    color: var(--leer);
+    border-color: var(--glass-border-leer);
+    background: var(--glass-hover-bg);
 }
 @keyframes fab-in {
     from {
@@ -697,12 +784,14 @@ form .knoppen button[type="submit"] {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xs);
-    background: var(--oppervlak);
-    border: 1px solid var(--lijn);
-    border-radius: var(--radius);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-ios);
     padding: var(--spacing-lg);
-    box-shadow: var(--schaduw-kaart);
-    transition: transform .2s ease, box-shadow .2s ease;
+    box-shadow: var(--schaduw-ios);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
 .stat:hover {
     transform: translateY(-2px);
@@ -735,11 +824,13 @@ table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    background: var(--oppervlak);
-    border: 1px solid var(--lijn);
-    border-radius: var(--radius);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-ios);
     overflow: hidden;
-    box-shadow: var(--schaduw-kaart);
+    box-shadow: var(--schaduw-ios);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 }
 th {
     background: var(--oppervlak);
@@ -998,6 +1089,10 @@ td.acties a.wissen {
     font-weight: 600;
     letter-spacing: .02em;
     white-space: nowrap;
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
 }
 .badge::before {
     content: "";
@@ -1034,11 +1129,13 @@ td.acties a.wissen {
 
 /* --- Formulieren --- */
 form {
-    background: var(--oppervlak);
+    background: var(--glass-bg);
     padding: clamp(var(--spacing-lg), 4vw, var(--spacing-2xl));
-    border: 1px solid var(--lijn);
-    border-radius: var(--radius);
-    box-shadow: var(--schaduw-kaart);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-ios);
+    box-shadow: var(--schaduw-ios);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     max-width: 720px;
 }
 label {
@@ -1059,13 +1156,15 @@ textarea {
     width: 100%;
     margin-top: var(--spacing-sm);
     padding: var(--spacing-sm) var(--spacing-lg);
-    background: #fff;
-    border: 1px solid var(--lijn-sterk);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-klein);
     font-size: 16px;
     font-family: inherit;
     color: var(--inkt);
-    transition: border-color .15s ease, box-shadow .15s ease;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
 }
 input:focus,
 select:focus,
@@ -1167,12 +1266,12 @@ code {
     z-index: 40;
     margin-top: var(--spacing-2xl);
     padding: var(--spacing-lg);
-    background: rgba(255, 255, 255, .95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--lijn);
-    border-radius: var(--radius);
-    box-shadow: var(--schaduw-hoog);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-ios);
+    box-shadow: var(--schaduw-ios);
 }
 .form-acties a {
     display: inline-flex;
@@ -1506,13 +1605,15 @@ code {
 
 /* --- Informatiekaart --- */
 .kaart {
-    background: var(--oppervlak);
-    border: 1px solid var(--lijn);
-    border-radius: var(--radius);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-ios);
     padding: var(--spacing-xl) var(--spacing-2xl);
     margin: var(--spacing-2xl) 0;
-    box-shadow: var(--schaduw-kaart);
-    transition: box-shadow .3s ease;
+    box-shadow: var(--schaduw-ios);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: box-shadow .2s ease, background .2s ease;
     position: relative;
     overflow: hidden;
 }
@@ -1641,12 +1742,14 @@ code {
 .g-kaart {
     display: flex;
     flex-direction: column;
-    background: var(--oppervlak);
-    border: 1px solid var(--lijn);
-    border-radius: var(--radius);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-ios);
     overflow: hidden;
-    box-shadow: var(--schaduw-kaart);
-    transition: transform .3s ease, box-shadow .3s ease;
+    box-shadow: var(--schaduw-ios);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
     position: relative;
 }
 .g-kaart:hover {
@@ -2053,6 +2156,159 @@ body.login-pagina {
         animation-duration: 0.001ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.001ms !important;
+    }
+}
+
+/* Liquid glass animations */
+@keyframes liquidShimmer {
+    0% {
+        background-position: -500% 0;
+    }
+    100% {
+        background-position: 500% 0;
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes pulseSoft {
+    0% {
+        box-shadow: 0 0 0 0 rgba(216, 86, 63, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(216, 86, 63, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(216, 86, 63, 0.4);
+    }
+}
+
+/* iOS-style hover effects */
+.ios-hover-effect {
+    position: overflow: hidden;
+}
+
+.ios-hover-effect::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+    transform: scale(0);
+    transition: transform 0.3s ease;
+    pointer-events: none;
+}
+
+.ios-hover-effect:hover::after {
+    transform: scale(1);
+}
+
+/* PWA Install Banner */
+.pwa-install-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--glass-bg-light);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--glass-border);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+    gap: 12px;
+    font-family: "Poppins", system-ui, sans-serif;
+    animation: slideUp 0.3s ease-out;
+}
+
+.pwa-install-banner.hidden {
+    display: none;
+}
+
+.pwa-banner-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.pwa-banner-info h3 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--inkt);
+}
+
+.pwa-banner-info p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--tekst);
+    opacity: 0.8;
+}
+
+.pwa-banner-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.pwa-install-button {
+    background: var(--gradient-leer);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.pwa-install-button:hover {
+    background: var(--glass-bg);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.pwa-close-button {
+    background: var(--glass-bg-light);
+    color: var(--tekst);
+    border: 1px solid var(--glass-border);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.pwa-close-button:hover {
+    background: var(--glass-bg);
+    color: var(--tekst);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
     }
 }
 
